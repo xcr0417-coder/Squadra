@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>龍珠小隊戰場 IX</title>
+<title>龍珠小隊戰場 XI</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101b29;color:#fff3d4;font:15px system-ui}
@@ -22,9 +22,9 @@ small{color:#ffc660;letter-spacing:.14em}
 .gold{background:#ffbd56;color:#241b0f;font-weight:bold}
 .launch{position:sticky;bottom:0;background:#152439;padding:9px;border-radius:9px;margin-top:12px}
 #bar,#pad,#acts{position:fixed}
-#bar{top:6px;left:8px;background:#102536dd;padding:5px;border-radius:8px;font-size:11px;max-width:calc(100% - 200px);line-height:1.65}
+#bar{top:6px;left:8px;background:#102536dd;padding:5px;border-radius:8px;font-size:11px;max-width:calc(100% - 200px);line-height:1.65;z-index:10}
 #hud{display:block;max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pad{bottom:30px;left:18px;width:112px;height:112px;border:2px solid #d8fff477;border-radius:50%;background:#283e4f44;touch-action:none;display:grid;place-items:center}
+#pad{bottom:30px;left:18px;width:112px;height:112px;border:2px solid #d8fff477;border-radius:50%;background:#283e4f44;touch-action:none;display:grid;place-items:center;z-index:8}
 #nub{background:#cbe5ed99;width:38px;height:38px;border-radius:50%;pointer-events:none}
 [hidden]{display:none!important}
 p{line-height:1.6}
@@ -40,7 +40,7 @@ a{color:#84deff}
 .meter{height:8px;background:#071626;border-radius:5px;overflow:hidden;margin:5px 0}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,#57ba7a,#b7ef67)}
 .meter.ki i{background:linear-gradient(90deg,#168cb5,#7ce6ff)}
-#acts{display:block;width:272px;height:270px;right:12px;bottom:12px;pointer-events:none}
+#acts{display:block;width:272px;height:270px;right:12px;bottom:12px;pointer-events:none;z-index:8}
 #acts button{pointer-events:auto;position:absolute;width:65px;height:65px;border-radius:50%;border:3px solid #7ce9ff;background:radial-gradient(circle at 40% 30%,#31587b,#101c35);padding:3px;overflow:hidden;box-shadow:0 2px 10px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px}
 #acts button:nth-child(1){right:10px;bottom:38px;width:92px;height:92px;border-width:4px}
 #acts button:nth-child(2){right:116px;bottom:17px}
@@ -53,8 +53,18 @@ a{color:#84deff}
 #acts span{font-size:9px;line-height:1.1;position:relative;text-shadow:0 1px 3px #000}
 #acts button.special{border-color:#ffd166;background:radial-gradient(circle,#f6ab44,#652572)}
 #acts button.down{box-shadow:0 0 18px #9efaff;background:#3b7292}
-#cancelAim{position:fixed;right:35px;top:132px;border:3px solid #ff8290;border-radius:50%;width:72px;height:72px;background:#532436dd;pointer-events:none;z-index:5}
+#cancelAim{position:fixed;right:35px;top:132px;border:3px solid #ff8290;border-radius:50%;width:72px;height:72px;background:#532436dd;pointer-events:auto;z-index:12}
 #cancelAim.active{background:#e54864;box-shadow:0 0 25px #ff6262}
+#confirmAim{position:fixed;right:116px;top:132px;z-index:12;background:#176453;border:2px solid #95ffe1;color:white;padding:12px}
+#tutorialModal{position:fixed;inset:0;z-index:100;background:#06121ce8;display:grid;place-items:center;padding:16px;overscroll-behavior:contain;touch-action:pan-y}
+#tutorialModal article{background:#172d40;border:1px solid #719cae;border-radius:16px;padding:20px;width:min(680px,100%);max-height:90dvh;overflow:auto;touch-action:pan-y}
+#tutorialModal h2{margin:0 0 8px;color:#ffdc8c}
+#tutorialModal li{margin:8px 0;line-height:1.5}
+#tutorialModal footer{position:sticky;bottom:0;background:#172d40;padding:8px 0;display:flex;gap:8px;flex-wrap:wrap}
+#menuHelp,#tutorialModal button{touch-action:manipulation}
+#ui,#ui *{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#acts button *{pointer-events:none}
+#cancelAim,#confirmAim{touch-action:none}
 @media(max-width:650px){
  #acts{transform:scale(.78);transform-origin:bottom right;right:4px;bottom:7px}
  #playerPanel{width:145px;font-size:9px;top:122px}
@@ -63,6 +73,7 @@ a{color:#84deff}
  #bar{font-size:9px}
  #pad{width:96px;height:96px;left:12px}
  #cancelAim{top:115px;width:62px;height:62px}
+ #confirmAim{top:115px;right:105px}
 }
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(3,1fr)}
@@ -88,13 +99,14 @@ a{color:#84deff}
  <div id="guide"></div>
  <div id="playerPanel"></div>
  <button id="cancelAim" hidden>✕ 取消</button>
+ <button id="confirmAim" hidden>✓ 施放</button>
  <div id="pad"><i id="nub"></i></div>
  <div id="acts"></div>
 </div>
 
 <section id="menu" class="sheet">
 <main>
- <small>英雄圖鑑 ／ VOL. 09・影片研究版</small>
+ <small>英雄圖鑑 ／ VOL. 11・平板放招修正版</small>
  <h1>龍珠小隊戰場</h1>
  <p>4 對 4・全王護送戰。上下路全王每 50 秒交換攻守；全王到場才能攻擊破壞神。突破任一路兩位破壞神，再擊破龍珠！</p>
  <p><input id="search" placeholder="搜尋角色…" style="padding:10px;width:100%;max-width:400px"></p>
@@ -108,36 +120,55 @@ a{color:#84deff}
    <option value="1.2">困難</option>
   </select>
   <button class="gold" id="start">出戰 →</button>
+  <button id="menuHelp">操作教學</button>
  </div>
  <p>
- WASD／方向鍵移動，J 長按普攻。電腦光束跟隨滑鼠；平板可在戰場拖曳瞄準，或按住技能鍵拖曳。
- 布羅利技能一按住蓄力、放開發射。Q／E／R 為技能1／2／3，T 大招，F 變身，空白鍵衝刺。
- 普攻類型每角固定。每親手擊倒兩隻小怪升一級：Lv.2／3／4 解鎖技能，Lv.5 大招，可變身角色 Lv.7 才能變身；
- 賽魯另需活體能量滿格，凱爾透過大招暫時暴走。之後逐級強化技能，最高 Lv.12。
- P 暫停；中央牆不可穿越，氣功也會被牆擋住。
- 按住技能鍵可預覽範圍，放開施放；拖到右上取消區可取消。持續同方向移動會加速。
- 全王壓制敵方破壞神後，進入其區域，技能鍵改為 GEKISHIN 爆發，大招鍵改為 MAX 爆發；
- 蓄力時不能普攻，移動或被敵方英雄命中會打斷。
+ WASD／方向鍵移動，J 長按普攻。Q／E／R 為技能1／2／3，T 大招，F 變身，空白鍵衝刺。
+ 平板按住技能鍵拖曳瞄準，放開施放；若觸控被系統中斷，可點「✓ 施放」。
+ 光束發射後，在戰場滑動手指或移動滑鼠可改變方向。
+ 每擊倒兩隻小怪升一級，Lv.2／3／4 解鎖技能，Lv.5 大招；可變身角色 Lv.7 依條件變身。
+ 賽魯需要活體能量滿格，凱爾透過大招暫時暴走。最高 Lv.12。
  </p>
  <p>
- 本版為影片流程的 2D 重製，非原作 3D 模型。角色生命 ×10、攻擊 ×5，升級成長同比放大；
- 小兵生命4800（原240×20）；我方存活破壞神570範圍內每秒回復2.5%生命，不疊加。
- 每名角色都有被動技。官網未提供完整數值與碰撞範圍，本版射程、百分比、時長皆為近似自訂；
- 圖示取自官方，戰場特效為2D重畫，非完全一致。
- 部分寄生、合體、追加輸入改為單鍵效果。角色圖需網路，失敗時顯示備用圖。
+ 全王壓制敵方破壞神後，進入其區域，技能鍵改為 GEKISHIN，大招鍵改為 MAX。
+ 蓄力時不能普攻，移動或被英雄命中會打斷。
+ 角色生命 ×10、攻擊 ×5；小兵生命4800；我方存活破壞神570範圍內每秒回復2.5%生命，不疊加。
+ 中央牆阻擋角色與氣功。每名角色都有被動技。
  </p>
  <p>
+ 本作為自製2D版本。官方圖案需要網路，失敗時使用備用圖。
+ 官網未提供完整數值與碰撞範圍，本作技能射程、百分比、時長及部分被動採近似實作，並非完全相同。
  角色圖與招式參考：
  <a href="https://dbg-squadra.bn-ent.net/tw/hero" target="_blank" rel="noopener">官方英雄頁</a>。
- ©BIRD STUDIO／SHUEISHA, TOEI ANIMATION ©Bandai Namco Entertainment Inc.
- 自製遊戲採簡化效果與自訂規則，非官方作品。
+ ©BIRD STUDIO／SHUEISHA, TOEI ANIMATION ©Bandai Namco Entertainment Inc. 非官方作品。
  </p>
 </main>
 </section>
 
+<section id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+<article>
+ <h2 id="tutorialTitle">戰鬥操作教學</h2>
+ <p>戰鬥中開啟本頁會暫停，關閉後回到原本狀態。</p>
+ <ol>
+  <li><b>移動：</b>左下搖桿／WASD／方向鍵。持續同方向移動可以加速。</li>
+  <li><b>普攻：</b>按住右下大型普攻鍵／J 持續攻擊。</li>
+  <li><b>技能：</b>按住技能鍵，拖曳決定方向和距離，放開施放。短按快速施放。拖到紅色 ✕ 放開取消。若系統中斷觸控，瞄準會保留，可點「✓ 施放」，或在戰場重新按住、拖曳並放開。</li>
+  <li><b>電腦：</b>按住 Q／E／R／T 並移動滑鼠瞄準，放開按鍵施放；Esc 取消。</li>
+  <li><b>光束：</b>發射後在戰場滑動手指或移動滑鼠改變方向。布羅利技能一按住蓄力後放開。</li>
+  <li><b>升級：</b>每親手擊倒兩隻小怪升一級。Lv.2／3／4 解鎖技能，Lv.5 大招，Lv.7 可變身角色依條件變身。</li>
+  <li><b>進攻：</b>跟隨全王壓制敵方破壞神；進入區域使用 GEKISHIN／MAX。移動或受到英雄傷害會中斷蓄力。突破一路兩位破壞神後攻擊龍珠。</li>
+  <li><b>防守：</b>我方存活破壞神附近每秒回血2.5%，中央牆阻擋移動及氣功。</li>
+ </ol>
+ <p>無法施放時，左上訊息列會顯示等級、冷卻、氣量或控制狀態原因。</p>
+ <footer>
+  <button class="gold" id="closeTutorial">關閉教學</button>
+  <button id="toggleHints">切換戰場提示</button>
+ </footer>
+</article>
+</section>
+
 <script>
 "use strict";
-
 const $=s=>document.getElementById(s);
 const g=$("field").getContext("2d");
 const W=7200,H=4200,C=["#68dbff","#ff788c"];
@@ -276,12 +307,8 @@ const V=[
 ];
 
 V.forEach(([name,b,hair])=>{
- let a=[...D[b]];
- a[0]=name;
- a[3]=hair;
- D.push(a);
+ let a=[...D[b]];a[0]=name;a[3]=hair;D.push(a);
 });
-
 const HP_SCALE=10,ATK_SCALE=5;
 D.forEach(d=>{d[4]*=HP_SCALE;d[5]*=ATK_SCALE});
 const base=i=>i<18?i:V[i-18][1];
@@ -344,9 +371,7 @@ const official=Object.fromEntries(officialRows.map(r=>[r[0],{id:r[1],ranged:!!r[
 const artURL=i=>official[i]?SITE+"/assets/images/hero/"+official[i].id+"/image_character.webp?v=2":null;
 const onlinePics={};
 for(const i of Object.keys(official)){
- const im=new Image();
- im.src=artURL(i);
- onlinePics[i]=im;
+ const im=new Image();im.src=artURL(i);onlinePics[i]=im;
 }
 const ready=im=>im&&im.complete&&im.naturalWidth>0;
 const cardArt=i=>official[i]
@@ -408,79 +433,44 @@ const book=`
 const skills=book.map((row,i)=>row.split("|").map((v,k)=>{
  const [name,type]=v.split(":");
  return {
-  name,type,
-  power:[2.2,2.6,1.8,6][k]+(i%7)*.13,
+  name,type,power:[2.2,2.6,1.8,6][k]+(i%7)*.13,
   range:[660,300,260,850][k]+(i%6)*27,
-  count:2+(i%4)+(k===3?2:0),
-  duration:1+(i%5)*.25,
-  cd:[4,7,9,18][k]+(i%3)*.4,
-  speed:700+(i%8)*65,
+  count:2+(i%4)+(k===3?2:0),duration:1+(i%5)*.25,
+  cd:[4,7,9,18][k]+(i%3)*.4,speed:700+(i%8)*65,
   color:["#67dfff","#df8cff","#ffcb59","#a8fa66","#ff657b","#fff0ba"][i%6]
  };
 }));
 
 const descriptions={
- beam:"持續光束，沿路多次命中",
- burst:"分段連射，逐發瞄準",
- fan:"扇形散射",
- disc:"迴旋氣圓斬，可回程命中",
- rush:"突進打擊",
- spin:"周身連續攻擊",
- heal:"回復附近隊友",
- guard:"降低受到的傷害",
- drain:"範圍吸血",
- stun:"命中後短暫控制",
- bomb:"落點預警後爆炸",
- trap:"持續傷害與減速區",
- nova:"環形氣彈爆發",
- blink:"閃身接近並攻擊",
- buff:"強化攻擊、移動與防禦",
- pull:"拉近周圍敵人",
- mine:"設置地雷，敵人接近才爆炸",
- flash:"太陽拳：近身失明與減速",
- homing:"追蹤鎖定目標",
- vortex:"能量球吸引敵人後爆炸",
- push:"擊退周圍敵人",
- slash:"光刃斬擊",
- punch:"近身重拳與衝擊波",
- candy:"變成點心並產生回復區",
- meteor:"天空落下能量柱",
- shelter:"隊友護罩與治療區",
- turret:"召喚遠程部下",
- charger:"召喚突進部下",
- spear:"投矛定身",
- flame:"錐形火焰與灼傷",
- dashshot:"突進後射擊",
- multibeam:"五道收束光束",
- combo:"分段打擊與終結擊退",
- chain:"敵人間連鎖落雷",
- regen:"爆發後自我再生",
- dome:"阻擋敵方氣彈的護罩",
- stealth:"短暫隱密與加速",
- fear:"減速領域並隱密",
- orb:"緩慢擴大的氣球",
- ghost:"追蹤爆炸幽靈",
- counter:"防禦時反擊",
- kick:"飛踢並擊退",
- shield:"護罩阻擋範圍內的敵方氣彈",
- quake:"地裂衝擊",
- stomp:"連續踐踏",
- cross:"十字光刃後重置技能",
- twin:"雙重光束",
- bind:"固定範圍內敵人",
- rock:"可被打破的岩石障礙",
- pole:"伸長如意棒",
- mark:"破壞宣告，後續技能命中引爆",
+ beam:"持續光束，沿路多次命中",burst:"分段連射，逐發瞄準",
+ fan:"扇形散射",disc:"迴旋氣圓斬，可回程命中",
+ rush:"突進打擊",spin:"周身連續攻擊",heal:"回復附近隊友",
+ guard:"降低受到的傷害",drain:"範圍吸血",stun:"命中後短暫控制",
+ bomb:"落點預警後爆炸",trap:"持續傷害與減速區",
+ nova:"環形氣彈爆發",blink:"閃身接近並攻擊",
+ buff:"強化攻擊、移動與防禦",pull:"拉近周圍敵人",
+ mine:"設置地雷，敵人接近才爆炸",flash:"太陽拳：近身失明與減速",
+ homing:"追蹤鎖定目標",vortex:"能量球吸引敵人後爆炸",
+ push:"擊退周圍敵人",slash:"光刃斬擊",punch:"近身重拳與衝擊波",
+ candy:"變成點心並產生回復區",meteor:"天空落下能量柱",
+ shelter:"隊友護罩與治療區",turret:"召喚遠程部下",charger:"召喚突進部下",
+ spear:"投矛定身",flame:"錐形火焰與灼傷",dashshot:"突進後射擊",
+ multibeam:"五道收束光束",combo:"分段打擊與終結擊退",
+ chain:"敵人間連鎖落雷",regen:"爆發後自我再生",
+ dome:"阻擋敵方氣彈的護罩",stealth:"短暫隱密與加速",
+ fear:"減速領域並隱密",orb:"緩慢擴大的氣球",ghost:"追蹤爆炸幽靈",
+ counter:"防禦時反擊",kick:"飛踢並擊退",shield:"護罩阻擋範圍內的敵方氣彈",
+ quake:"地裂衝擊",stomp:"連續踐踏",cross:"十字光刃後重置技能",
+ twin:"雙重光束",bind:"固定範圍內敵人",rock:"可被打破的岩石障礙",
+ pole:"伸長如意棒",mark:"破壞宣告，後續技能命中引爆",
  firewall:"移動火牆，擊退並灼傷"
 };
-
 const SHAPES={
  beam:[900,1100],twin:[1050,1150],multibeam:[950,1100],
  flame:[420,600],pole:[650,850],dragon:[650,900],
  rush:[360,550],blink:[460,650],stomp:[420,520],
  fissure:[620,900],roar:[340,400],brolymeteor:[650,720]
 };
-
 for(let i=0;i<skills.length;i++)for(let k=0;k<4;k++){
  const s=skills[i][k];
  if(SHAPES[s.type])s.range=SHAPES[s.type][k===3?1:0];
@@ -489,7 +479,6 @@ for(let i=0;i<skills.length;i++)for(let k=0;k<4;k++){
  if([1,19,34,38].includes(i))s.color="#ac80ff";
  if(i===11)s.color="#c97cff";
 }
-
 Object.assign(descriptions,{
  fissure:"長按Q或拖曳技能一蓄力，放開後沿瞄準方向地裂；蓄力擴大距離與寬度",
  roar:"前方扇形咆哮，重置技能一、二；重置越多冷卻，本招冷卻越長；強化下一招",
@@ -562,9 +551,7 @@ const officialInfo={
 "0030":{passive:"反叛的戰士",transform:"超級賽亞人"},
 "0040":{passive:"強大即是正義",transform:"威力全開"}
 };
-
 const passiveID=i=>official[i]?+official[i].id:100+i;
-
 const passiveNotes={
 1:"附近隊友被英雄擊倒：對兇手增傷30%，變身後50%，持續12秒。",
 2:"生命低於40%時，所有技能冷卻回復速度增加50%。",
@@ -615,7 +602,6 @@ const passiveNotes={
 135:"巡警戰術（自訂）：瞬步後放置減速區，持續3秒。",
 144:"傳說壓力（自訂）：生命越低，造成傷害越高，最多增加30%。"
 };
-
 const customNames={
 100:"賽亞人鬥志",101:"王子決意",104:"潛能覺醒",105:"劍士節奏",
 109:"狂戰血脈",135:"巡警戰術",144:"傳說壓力"
@@ -646,8 +632,7 @@ function healUnit(u,n,source=u){
  let healed=Math.min(u.max-u.hp,Math.max(0,n));
  u.hp+=healed;
  if(healed>0&&passiveID(source.id)===7){
-  const p=ps(source);
-  p.stack=Math.min(5,p.stack+1);
+  const p=ps(source);p.stack=Math.min(5,p.stack+1);
  }
  return healed;
 }
@@ -756,10 +741,8 @@ function passiveDamage(u,o,n,k){
   p.victims.add(o);
   p.multiCD=Math.max(0,(p.multiCD||0)-.25);
   if(p.victims.size>=2&&!p.multiCD){
-   p.multiCD=8;
-   p.extra=Math.min(u.max*.15,(p.extra||0)+u.max*.05);
-   n+=u.power*.4;
-   ring(o.x,o.y,40,"#fff78f");
+   p.multiCD=8;p.extra=Math.min(u.max*.15,(p.extra||0)+u.max*.05);
+   n+=u.power*.4;ring(o.x,o.y,40,"#fff78f");
   }
  }
  if(id===38&&hero&&o.markOwner===u&&o.mark>=5&&time-(t.maxMark||-10)>1){
@@ -802,8 +785,7 @@ function passiveAfter(u,o,n,k){
   if(id===16&&hero&&k>0)t.t=time;
   if(id===17&&hero)p.gauge=Math.min(100,p.gauge+(o.lv>u.lv?10:5));
   if(id===18&&k===0&&(o.hp<o.max*.4||o.stun>0||o.hp<=0)){
-   const old=p.gauge;
-   p.gauge=Math.min(100,p.gauge+10);
+   const old=p.gauge;p.gauge=Math.min(100,p.gauge+10);
    let add=p.hpBase*(p.gauge-old)*.001;
    u.max+=add;healUnit(u,add+n*.15);
    if(u.form)o.slow=2;
@@ -824,14 +806,10 @@ function passiveAfter(u,o,n,k){
   if(id===43){
    p.combo=(p.combo||0)+1;p.comboTime=time;
    if(p.combo>=10){
-    p.combo=0;p.ready=true;
-    p.extra=Math.min(u.max*.15,(p.extra||0)+u.max*.05);
+    p.combo=0;p.ready=true;p.extra=Math.min(u.max*.15,(p.extra||0)+u.max*.05);
    }
   }
-  if(id===101&&k===0){
-   p.stack++;
-   if(p.stack%3===0)u.ki=Math.min(100,u.ki+10);
-  }
+  if(id===101&&k===0){p.stack++;if(p.stack%3===0)u.ki=Math.min(100,u.ki+10)}
   if(id===105&&k===0&&p.ready){p.ready=false;reduceCD(u,1)}
   if(id===109&&k>0)healUnit(u,n*.08);
  }
@@ -840,8 +818,7 @@ function passiveAfter(u,o,n,k){
   if(u.kind==="hero")q.combat=time;
   if(oid===28&&k===0)tag(o,u).n=Math.max(0,tag(o,u).n-1);
   if(oid===33&&q.red>time&&u.kind==="hero"){
-   q.gauge=Math.max(0,q.gauge-2);
-   if(!q.gauge)q.red=0;
+   q.gauge=Math.max(0,q.gauge-2);if(!q.gauge)q.red=0;
   }
   if(oid===34){
    q.loss=(q.loss||0)+n;
@@ -910,8 +887,7 @@ function passiveTick(u,dt){
  if(id===22&&dist(u,balls[u.team])<280)p.reserve=Math.min(u.max,p.reserve+u.max*.12*dt);
  if([32,33].includes(id)){
   if(p.red>time){
-   reduceCD(u,dt*.5);
-   if(id===33)healUnit(u,u.max*.012*dt);
+   reduceCD(u,dt*.5);if(id===33)healUnit(u,u.max*.012*dt);
   }else if(time-p.combat>4)p.gauge=Math.max(0,p.gauge-dt*2);
  }
  if(id===21&&u.form>0||p.unstoppable>time)u.stun=0;
@@ -934,9 +910,7 @@ function passiveMove(u,dx,dy,dt){
   if(v)mult+=v.mark*.06;
  }
  if(id===36&&p.cloud>time){
-  p.cloud=0;
-  const n=Math.hypot(dx,dy)||1;
-  move(u,dx/n*140,dy/n*140);
+  p.cloud=0;const n=Math.hypot(dx,dy)||1;move(u,dx/n*140,dy/n*140);
  }
  if(id===37&&p.drive){
   mult*=2;
@@ -959,7 +933,8 @@ function passiveStatus(u){
 const GOD_RANGE=570,GOD_HEAL=.025;
 const aim={active:false,x:0,y:0,pointer:null,skill:1};
 let chargeStart=null;
-let pendingSkill=null,dragOrigin=null,cancelledAim=false,tutorial=true;
+let pendingSkill=null,dragOrigin=null,cancelledAim=false,tutorial=true,skillOwner=null;
+let tutorialResume=false;
 let floats=[],cutin=null;
 const areaTypes=new Set(["bomb","meteor","vortex","trap","mine","bind","rock","stomp"]);
 
@@ -1002,21 +977,28 @@ function updateBurst(u,dt){
  }
  if(u===me)say(q.k===4?"MAX GEKISHIN！全隊獲得5秒攻擊強化":"GEKISHIN 命中破壞神");
 }
+function showAimControls(on){
+ $("cancelAim").hidden=!on;$("confirmAim").hidden=!on;
+ if(!on)$("cancelAim").classList.remove("active");
+}
 function endSkill(cancel=false){
- const k=pendingSkill;
- pendingSkill=null;dragOrigin=null;$("cancelAim").hidden=true;
- if(k===null)return;
- if(cancel||cancelledAim){
-  finishCharge(true);cancelledAim=false;return;
- }
+ const k=pendingSkill,owner=skillOwner,wasCancelled=cancel||cancelledAim;
+ pendingSkill=null;skillOwner=null;dragOrigin=null;cancelledAim=false;
+ showAimControls(false);
+ if(owner!==null)held.delete(owner);
+ if(k===null){chargeStart=null;return false}
+ if(wasCancelled){finishCharge(true);say("已取消瞄準");return false}
+ const reason=skillBlock(me,k);
+ if(reason){finishCharge(true);say(reason);return false}
  if(chargeStart!==null)finishCharge();
  else cast(me,k);
+ return true;
 }
 function updateDrag(e){
- if(!dragOrigin)return;
+ if(!dragOrigin||pendingSkill===null)return;
  const dx=e.clientX-dragOrigin.x,dy=e.clientY-dragOrigin.y,n=Math.hypot(dx,dy);
  const r=$("cancelAim").getBoundingClientRect();
- cancelledAim=e.clientX>r.left-15&&e.clientX<r.right+15&&e.clientY>r.top-15&&e.clientY<r.bottom+15;
+ cancelledAim=e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8;
  $("cancelAim").classList.toggle("active",cancelledAim);
  if(n>8){
   aim.active=true;
@@ -1044,8 +1026,7 @@ function aimPoint(){
 }
 function aimAngle(u){
  if(u===me&&aim.active){
-  const p=aimPoint();
-  return Math.atan2(p.y-u.y,p.x-u.x);
+  const p=aimPoint();return Math.atan2(p.y-u.y,p.x-u.x);
  }
  return u.a;
 }
@@ -1063,19 +1044,43 @@ function aimedTarget(u,range,fallback){
   y:fallback?fallback.y:u.y+Math.sin(u.a)*Math.min(range,450)
  };
 }
-function beginSkill(k){
- aim.skill=k;
- if(k===0||k>=5){cast(me,k);return}
- if(pendingSkill!==null||me.channel)return;
- if(!skillReady(me,k)&&!(passiveID(me.id)===19&&me.lv>=unlock[k]&&me.ki>=35))return;
- pendingSkill=k;cancelledAim=false;
+function skillBlock(u,k){
+ if(state!=="play"||!alive(u))return "目前不能施放：未出戰或等待復活";
+ if(u.channel)return "爆發蓄力中";
+ if(u.stun>0)return "受到控制，暫時不能施放";
+ if(u.lv<unlock[k]||(u.id===21&&k===4&&u.lv<7))
+  return "尚未解鎖：需要 Lv."+(u.id===21&&k===4?7:unlock[k]);
+ const zone=godZone(u);
+ if(zone&&suppressed(zone)&&k>0&&k<5)
+  return u.cd[k]>0?"爆發冷卻 "+Math.ceil(u.cd[k])+" 秒":"";
+ const pv=ps(u),id=passiveID(u.id);
+ const recast=k>=1&&k<=3&&u.cd[k]>0&&(id===19||id===4&&pv.recast>time);
+ if(u.cd[k]>0&&!recast)return "技能冷卻 "+Math.ceil(u.cd[k])+" 秒";
+ if(u.ki<(recast&&id===19?35:costs[k]))return "氣量不足";
+ if(u.id===21&&u.form>0&&k>0&&k<5)return "目前變身狀態不能使用此技能";
+ if(k===5&&!canTransform(u))return "尚未符合變身條件";
+ return "";
+}
+function beginSkill(k,owner=null,origin=null){
+ if(k===0||k>=5){
+  if(pendingSkill!==null)return false;
+  if(k===5){
+   const reason=skillBlock(me,k);
+   if(reason){say(reason);return false}
+  }
+  cast(me,k);return true;
+ }
+ if(pendingSkill!==null)return false;
+ const reason=skillBlock(me,k);
+ if(reason){say(reason);return false}
+ aim.skill=k;pendingSkill=k;skillOwner=owner;dragOrigin=origin;cancelledAim=false;
  if(me.id===47&&k===1&&!godZone(me))chargeStart=time;
- if(!aim.active){
+ if(origin||!aim.active){
   const v=nearest(me,skillFor(me,k).range);
   if(v)me.a=Math.atan2(v.y-me.y,v.x-me.x);
   aim.vector={a:me.a,fraction:1};aim.active=true;
  }
- $("cancelAim").hidden=false;
+ showAimControls(true);return true;
 }
 function finishCharge(cancel=false){
  if(chargeStart===null)return;
@@ -1102,8 +1107,7 @@ function drawAim(){
  const range=s.range*(1+.65*ch),p=aimedTarget(me,range,null),type=s.type;
  g.save();
  g.fillStyle=cancelledAim?"#ff526444":"#8ceeff33";
- g.strokeStyle=cancelledAim?"#ff7085":"#c4ffff";
- g.lineWidth=3;
+ g.strokeStyle=cancelledAim?"#ff7085":"#c4ffff";g.lineWidth=3;
  g.beginPath();g.arc(me.x,me.y,range,0,Math.PI*2);
  g.strokeStyle="#d9ffff33";g.stroke();
  g.strokeStyle=cancelledAim?"#ff7085":"#c4ffff";
@@ -1121,7 +1125,7 @@ function drawAim(){
   g.closePath();g.fill();g.stroke();
  }
  g.restore();
- txt(cancelledAim?"放開取消":chargeStart!==null?"蓄力 "+Math.round(ch*100)+"%":"放開施放・拖到 ✕ 取消",me.x,me.y-150,15,"#e7ffff");
+ txt(cancelledAim?"放開取消":chargeStart!==null?"蓄力 "+Math.round(ch*100)+"%":"放開施放・✓ 確認・✕ 取消",me.x,me.y-150,15,"#e7ffff");
 }
 
 function choose(i){
@@ -1138,26 +1142,22 @@ function choose(i){
   "</div>";
  [...$("cards").children].forEach((b,j)=>b.classList.toggle("sel",i===j));
 }
-
 D.forEach((d,i)=>{
  let b=document.createElement("button");
  b.className="card";
  b.innerHTML=cardArt(i)+"<b>"+d[0]+"</b><span>"+(ranged(i)?"氣彈":"拳腳")+"・3 技能＋大招</span>";
- b.onclick=()=>choose(i);
- $("cards").append(b);
+ b.onclick=()=>choose(i);$("cards").append(b);
 });
 choose(18);
-
 $("search").oninput=e=>{
  [...$("cards").children].forEach((b,i)=>b.hidden=!D[i][0].includes(e.target.value.trim()));
 };
 
 function reset(){
- pendingSkill=null;dragOrigin=null;cancelledAim=false;aim.vector=null;
- $("cancelAim").hidden=true;
+ pendingSkill=null;skillOwner=null;dragOrigin=null;cancelledAim=false;aim.vector=null;
+ showAimControls(false);
  aim.active=false;aim.pointer=null;chargeStart=null;
- keys.clear();held.clear();joy=[0,0];pid=null;
- $("nub").style.transform="";
+ keys.clear();held.clear();joy=[0,0];pid=null;$("nub").style.transform="";
 }
 function say(s){$("feed").textContent=s;feedUntil=time+4}
 function inside(x,y,r=0){
@@ -1182,14 +1182,12 @@ function move(u,dx,dy){
 function waypoint(u,target){
  if(clear(u,target,25))return target;
  let r=55,a=[
-  u,target,
-  {x:wall.x-r,y:wall.y-r},
+  u,target,{x:wall.x-r,y:wall.y-r},
   {x:wall.x+wall.w+r,y:wall.y-r},
   {x:wall.x-r,y:wall.y+wall.h+r},
   {x:wall.x+wall.w+r,y:wall.y+wall.h+r}
  ];
- let d=a.map(()=>Infinity),prev=[],done=new Set();
- d[0]=0;
+ let d=a.map(()=>Infinity),prev=[],done=new Set();d[0]=0;
  for(let n=0;n<a.length;n++){
   let k=-1;
   for(let j=0;j<a.length;j++)if(!done.has(j)&&(k<0||d[j]<d[k]))k=j;
@@ -1258,8 +1256,27 @@ function pause(){
  state=state==="play"?"pause":"play";reset();
  $("pause").textContent=state==="play"?"暫停":"繼續";
 }
+function openTutorial(){
+ if(!$("tutorialModal").hidden)return;
+ tutorialResume=state==="play";
+ if(tutorialResume)pause();else reset();
+ $("tutorialModal").hidden=false;$("closeTutorial").focus();
+}
+function closeTutorial(){
+ if($("tutorialModal").hidden)return;
+ $("tutorialModal").hidden=true;
+ if(tutorialResume&&state==="pause")pause();
+ tutorialResume=false;
+}
+$("menuHelp").onclick=$("help").onclick=openTutorial;
+$("closeTutorial").onclick=closeTutorial;
+$("toggleHints").onclick=()=>{
+ tutorial=!tutorial;$("guide").hidden=!tutorial;
+ $("toggleHints").textContent=tutorial?"關閉戰場提示":"開啟戰場提示";
+};
 $("pause").onclick=pause;
-$("help").onclick=()=>{tutorial=!tutorial;$("guide").hidden=!tutorial};
+$("cancelAim").onclick=()=>endSkill(true);
+$("confirmAim").onclick=()=>{cancelledAim=false;endSkill()};
 
 const alive=o=>o.hp>0;
 const open=team=>[0,1].some(l=>!gods.some(b=>b.team===team&&b.lane===l&&alive(b)));
@@ -1282,8 +1299,7 @@ function level(u){
  let next=Math.min(12,1+Math.floor(u.kills/2));
  if(next<=u.lv)return;
  u.lv=next;u.max+=100*HP_SCALE;
- u.hp=Math.min(u.max,u.hp+220*HP_SCALE);
- u.power+=5*ATK_SCALE;
+ u.hp=Math.min(u.max,u.hp+220*HP_SCALE);u.power+=5*ATK_SCALE;
  if(u===me)say("Lv."+u.lv+"！"+(
   u.lv<5?"解鎖技能 "+(u.lv-1):
   u.lv===5?"解鎖大招":
@@ -1448,8 +1464,7 @@ function cast(u,k){
 
  if(u.id===47){
   if(type==="fissure"){
-   const ch=pv.charge??.5;
-   pv.charge=0;
+   const ch=pv.charge??.5;pv.charge=0;
    const a=aimAngle(u),len=range*(1+.65*ch),wide=45+80*ch;
    let end={x:u.x,y:u.y};
    for(let d=0;d<=len;d+=12){
@@ -1469,8 +1484,7 @@ function cast(u,k){
   }
   if(type==="stomp"){
    pv.unstoppable=time+1.5;
-   const p=target();
-   move(u,p.x-u.x,p.y-u.y);
+   const p=target();move(u,p.x-u.x,p.y-u.y);
    let n=area(u.x,u.y,170,damage*.6,.2);
    if(n>0)for(let j=1;j<=2;j++)delay(j*.4,()=>{
     const p=target(),d=dist(u,p)||1;
@@ -1487,8 +1501,7 @@ function cast(u,k){
      effect(v,damage*.35);v.slow=1;
     }
    }
-   ring(u.x,u.y,range,"#c7ff70");
-   return;
+   ring(u.x,u.y,range,"#c7ff70");return;
   }
   if(type==="brolymeteor"){
    for(let j=0;j<12;j++)delay(j*.18,()=>{
@@ -1640,6 +1653,7 @@ function cast(u,k){
 }
 
 function step(dt){
+ if(pendingSkill!==null&&!alive(me))endSkill(true);
  time+=dt;
  floats.forEach(f=>{f.life-=dt;f.y-=dt*45});
  floats=floats.filter(f=>f.life>0);
@@ -1690,8 +1704,7 @@ function step(dt){
      if(dist(v,f)<f.r&&clear(v,f)){
       f.effect(v,f.n);v.slow=.7;
       if(f.mode==="pull"){
-       let d=dist(v,f)||1;
-       move(v,(f.x-v.x)/d*55,(f.y-v.y)/d*55);
+       let d=dist(v,f)||1;move(v,(f.x-v.x)/d*55,(f.y-v.y)/d*55);
       }
       if(f.mode==="fire"){
        v.burn=2;v.burnOwner=f.u;
@@ -1711,8 +1724,7 @@ function step(dt){
    let a=Math.atan2(target.y-pet.y,target.x-pet.x);
    if(pet.kind==="charger")move(pet,Math.cos(a)*250*dt,Math.sin(a)*250*dt);
    if(pet.wait<=0&&(pet.kind==="turret"||dist(pet,target)<100)){
-    pet.wait=.7;
-    fire(pet.u,a,pet.p,10,"#e6a3ef",650,700);
+    pet.wait=.7;fire(pet.u,a,pet.p,10,"#e6a3ef",650,700);
     let q=shots[shots.length-1];q.x=pet.x;q.y=pet.y;
    }
   }
@@ -1754,7 +1766,6 @@ function step(dt){
   if(inHealingZone(u))healUnit(u,u.max*GOD_HEAL*dt);
   if(u.stun>0)continue;
   let dx=0,dy=0,act=[];
-
   if(u===me){
    if(aim.active)u.a=aimAngle(u);
    dx=joy[0]+Number(keys.has("KeyD")||keys.has("ArrowRight"))-Number(keys.has("KeyA")||keys.has("ArrowLeft"));
@@ -1794,8 +1805,7 @@ function step(dt){
   if(n>.04){
    const angle=Math.atan2(dy,dx);
    const same=u.moveAngle!==undefined&&Math.cos(angle-u.moveAngle)>.96;
-   u.moveRun=same?(u.moveRun||0)+dt:0;
-   u.moveAngle=angle;
+   u.moveRun=same?(u.moveRun||0)+dt:0;u.moveAngle=angle;
    u.sprint=time>(u.attackUntil||0)?Math.min(.65,Math.max(0,u.moveRun-.6)*.5):0;
   }else{u.moveRun=0;u.sprint=0}
   if(n<=.04&&passiveID(u.id)===37)ps(u).drive=false;
@@ -1858,9 +1868,7 @@ function step(dt){
   if(s.returning)s.a=Math.atan2(s.origin.y-s.y,s.origin.x-s.x);
   let d=Math.min(s.left,s.speed*dt),steps=Math.ceil(d/9),blocked=false;
   for(let j=0;j<steps&&s.left>0;j++){
-   s.x+=Math.cos(s.a)*d/steps;
-   s.y+=Math.sin(s.a)*d/steps;
-   s.left-=d/steps;
+   s.x+=Math.cos(s.a)*d/steps;s.y+=Math.sin(s.a)*d/steps;s.left-=d/steps;
    if(inside(s.x,s.y,s.r)){blocked=true;break}
    const rock=rocks.find(r=>dist(s,r)<s.r+r.r);
    if(rock){rock.hp-=s.p;blocked=true;break}
@@ -1929,8 +1937,7 @@ function draw(){
   cv.width=Math.round(w*d);cv.height=Math.round(h*d);
  }
  z=Math.max(.5,Math.min(1,w/1100,h/720));
- camX=clamp(me.x,w/2/z,W-w/2/z);
- camY=clamp(me.y,h/2/z,H-h/2/z);
+ camX=clamp(me.x,w/2/z,W-w/2/z);camY=clamp(me.y,h/2/z,H-h/2/z);
  g.setTransform(d,0,0,d,0,0);
  g.fillStyle="#2c574f";g.fillRect(0,0,w,h);
  g.save();g.translate(w/2-camX*z,h/2-camY*z);g.scale(z,z);
@@ -2019,8 +2026,7 @@ function draw(){
   }else if(o.kind==="god"){
    let disabled=suppressed(o);
    heroImage(11,x,y,1.6);
-   name="破壞神・比爾斯・"+(o.depth?"內防線":"外防線");
-   by=y-153;
+   name="破壞神・比爾斯・"+(o.depth?"內防線":"外防線");by=y-153;
    txt(disabled?"全王壓制：進圈施放 GEKISHIN":"無敵・進入射程會反擊",x,y+45,16,disabled?"#ffe191":"#eed8ff");
    g.beginPath();g.arc(x,y,GOD_RANGE,0,7);g.lineWidth=3;
    g.strokeStyle=o.team===me.team?"#75ffb066":"#ddb3ff66";g.stroke();
@@ -2059,9 +2065,7 @@ function draw(){
    g.translate(s.x,s.y);g.rotate(time*15);g.fillStyle=s.c;
    g.beginPath();g.ellipse(0,0,s.r*1.6,s.r*.35,0,0,7);g.fill();
   }else if(s.type==="ghost")txt("♟",s.x,s.y,32,"#f5efff");
-  else{
-   dot(s.x,s.y,s.r,s.c);dot(s.x,s.y,s.r*.4,"#fff");
-  }
+  else{dot(s.x,s.y,s.r,s.c);dot(s.x,s.y,s.r*.4,"#fff")}
   g.restore();
  }
  for(const f of fx){
@@ -2087,9 +2091,7 @@ function draw(){
  for(const f of floats){
   g.globalAlpha=Math.min(1,f.life*2);txt(f.text,f.x,f.y,19,f.c);
  }
- g.globalAlpha=1;
- drawAim();
- g.restore();
+ g.globalAlpha=1;drawAim();g.restore();
 
  if(me.blind>0){g.fillStyle="#ffffffbb";g.fillRect(0,0,w,h)}
 
@@ -2099,11 +2101,9 @@ function draw(){
  g.fillRect(mx+wall.x/W*mw,my+wall.y/H*mh,wall.w/W*mw,wall.h/H*mh);
  for(let o of [...balls,...gods,...mobs,...units]){
   if(alive(o)){
-   dot(
-    mx+o.x/W*mw,my+o.y/H*mh,
+   dot(mx+o.x/W*mw,my+o.y/H*mh,
     o===me?4:o.kind==="ball"?3:2,
-    o===me?"#fff":o.team===2?"#9edb7a":C[o.team]
-   );
+    o===me?"#fff":o.team===2?"#9edb7a":C[o.team]);
   }
  }
  for(let q of zenos){
@@ -2152,8 +2152,7 @@ function draw(){
 
  let names=[
   (combatRanged(me)?"氣彈":"拳腳")+" J",
-  ...N[ps(me).body?ps(me).body.id:me.id],
-  "變身 F","衝刺"
+  ...N[ps(me).body?ps(me).body.id:me.id],"變身 F","衝刺"
  ];
  [...$("acts").children].forEach((b,k)=>{
   const tr=transformRule(me.id);
@@ -2182,61 +2181,171 @@ function draw(){
   if(special&&k===0)b.dataset.label="區域內禁普攻";
   if(special&&k>0&&k<5)
    b.dataset.label=(k===4?"MAX 爆發":"GEKISHIN")+(me.cd[k]>0?" "+Math.ceil(me.cd[k])+"秒":"");
-  b.lastElementChild.textContent=b.dataset.label;
+  if(b.lastElementChild.textContent!==b.dataset.label)
+   b.lastElementChild.textContent=b.dataset.label;
   b.style.opacity=locked?".45":"1";
   b.classList.toggle("down",keys.has(codes[k])||[...held.values()].includes(k));
  });
 
  if(state!=="play"){
   g.fillStyle="#0d1929df";g.fillRect(0,h*.35,w,h*.3);
-  txt(
-   state==="pause"?"已暫停":state==="win"?"勝利！取得敵方龍珠":"戰敗！我方龍珠被奪走",
-   w/2,h*.48,25,"#ffe09c"
-  );
+  txt(state==="pause"?"已暫停":state==="win"?"勝利！取得敵方龍珠":"戰敗！我方龍珠被奪走",
+   w/2,h*.48,25,"#ffe09c");
   txt(state==="pause"?"按 P 或點繼續":"點左上「選角」再戰",w/2,h*.56,16,"white");
  }
 }
 
 function frame(now){
  requestAnimationFrame(frame);
- let dt=last?Math.min(.033,(now-last)/1000):0;
- last=now;
+ let dt=last?Math.min(.033,(now-last)/1000):0;last=now;
  if(state==="menu")return;
  if(state==="play")step(dt);
  draw();
 }
 
-codes.forEach((_,k)=>{
- let b=document.createElement("button");
- $("acts").append(b);
- b.onpointerdown=e=>{
-  e.preventDefault();
-  if(state!=="play"||held.size&&k>0&&k<5)return;
-  b.setPointerCapture(e.pointerId);
-  held.set(e.pointerId,k);
-  beginSkill(k);
-  if(pendingSkill===k&&e.pointerType!=="mouse"){
-   const r=b.getBoundingClientRect();
-   dragOrigin={x:r.left+r.width/2,y:r.top+r.height/2};
+// 統一輸入：每個指標只負責一種操作。
+const field=$("field"),pad=$("pad");
+const pointerMode=typeof window.PointerEvent==="function";
+const inputOptions={capture:true,passive:false};
+
+function prevent(e){
+ if(e.cancelable)e.preventDefault();
+}
+function stick(e){
+ const r=pad.getBoundingClientRect();
+ const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+ const n=Math.max(32,Math.hypot(x,y));
+ joy=[x/n,y/n];
+ $("nub").style.transform="translate("+joy[0]*32+"px,"+joy[1]*32+"px)";
+}
+function tracked(id){
+ return held.has(id)||pid===id||aim.pointer===id||skillOwner===id;
+}
+function pressAction(k,id,e){
+ if(state!=="play"||tracked(id))return;
+ const origin=k>0&&k<5&&e.pointerType!=="mouse"?
+  {x:e.clientX,y:e.clientY}:null;
+ if(beginSkill(k,id,origin))held.set(id,k);
+}
+function releaseInput(id,e,cancel=false){
+ if(skillOwner===id&&pendingSkill!==null){
+  if(cancel){
+   skillOwner=null;dragOrigin=null;cancelledAim=false;
+   showAimControls(true);
+   say("觸控中斷：瞄準已保留，請點 ✓ 施放或在戰場拖曳後放開");
+  }else{
+   if(e)updateDrag(e);
+   endSkill();
   }
- };
- b.onpointermove=e=>{
-  if(!held.has(e.pointerId))return;
-  if(e.pointerType==="mouse")setAim(e);
-  else if(pendingSkill===k)updateDrag(e);
- };
- b.onpointerup=e=>{
-  if(held.get(e.pointerId)===pendingSkill)endSkill();
-  held.delete(e.pointerId);
- };
- b.onpointercancel=b.onlostpointercapture=e=>{
-  if(held.get(e.pointerId)===pendingSkill)endSkill(true);
-  held.delete(e.pointerId);
- };
- b.oncontextmenu=e=>e.preventDefault();
+ }
+ held.delete(id);
+ if(pid===id){pid=null;joy=[0,0];$("nub").style.transform=""}
+ if(aim.pointer===id)aim.pointer=null;
+}
+function moveInput(id,e){
+ if(state!=="play")return;
+ if(pid===id){stick(e);return}
+ if(skillOwner===id){
+  if(dragOrigin)updateDrag(e);else setAim(e);
+  return;
+ }
+ if(aim.pointer===id)setAim(e);
+}
+function startInput(el,fn){
+ el.draggable=false;
+ el.addEventListener("contextmenu",prevent);
+ el.addEventListener("dragstart",prevent);
+ el.addEventListener(pointerMode?"pointerdown":"touchstart",e=>{
+  if(state!=="play")return;
+  if(pointerMode){
+   if(e.pointerType==="mouse"&&e.button!==0)return;
+   prevent(e);
+   const id="p:"+e.pointerId;
+   fn(id,e);
+   if(tracked(id)){
+    try{el.setPointerCapture(e.pointerId)}catch{}
+   }
+  }else{
+   prevent(e);
+   for(const t of e.changedTouches)fn("t:"+t.identifier,t);
+  }
+ },{passive:false});
+ if(!pointerMode){
+  el.addEventListener("mousedown",e=>{
+   if(state!=="play"||e.button!==0)return;
+   prevent(e);fn("mouse",e);
+  });
+ }
+}
+
+codes.forEach((_,k)=>{
+ const b=document.createElement("button");
+ b.type="button";$("acts").append(b);
+ startInput(b,(id,e)=>pressAction(k,id,e));
 });
 
+startInput(pad,(id,e)=>{
+ if(pid===null&&!tracked(id)){pid=id;stick(e)}
+});
+startInput(field,(id,e)=>{
+ if(tracked(id))return;
+ if(pendingSkill!==null&&skillOwner===null){
+  skillOwner=id;dragOrigin=null;
+  held.set(id,pendingSkill);setAim(e);
+ }else if(aim.pointer===null){
+  aim.pointer=id;setAim(e);
+ }
+});
+
+if(pointerMode){
+ window.addEventListener("pointermove",e=>{
+  const id="p:"+e.pointerId;
+  if(tracked(id)){
+   prevent(e);moveInput(id,e);
+  }else if(state==="play"&&e.pointerType==="mouse"&&
+   !e.target.closest?.("#bar,#acts,#confirmAim,#cancelAim,#tutorialModal")){
+   setAim(e);
+  }
+ },inputOptions);
+ for(const name of ["pointerup","pointercancel"]){
+  window.addEventListener(name,e=>{
+   const id="p:"+e.pointerId;
+   if(!tracked(id))return;
+   prevent(e);
+   releaseInput(id,e,name==="pointercancel");
+  },inputOptions);
+ }
+ // lostpointercapture 不等於手指放開。
+ // 由 window 的 pointerup 接收真正的放開事件。
+}else{
+ window.addEventListener("touchmove",e=>{
+  for(const t of e.changedTouches){
+   const id="t:"+t.identifier;
+   if(tracked(id)){prevent(e);moveInput(id,t)}
+  }
+ },inputOptions);
+ for(const name of ["touchend","touchcancel"]){
+  window.addEventListener(name,e=>{
+   for(const t of e.changedTouches){
+    const id="t:"+t.identifier;
+    if(tracked(id)){
+     prevent(e);releaseInput(id,t,name==="touchcancel");
+    }
+   }
+  },inputOptions);
+ }
+ window.addEventListener("mousemove",e=>{
+  if(tracked("mouse"))moveInput("mouse",e);
+  else if(state==="play")setAim(e);
+ },true);
+ window.addEventListener("mouseup",e=>releaseInput("mouse",e),true);
+}
+
 onkeydown=e=>{
+ if(!$("tutorialModal").hidden){
+  if(e.code==="Escape"){e.preventDefault();closeTutorial()}
+  return;
+ }
  if(state==="menu")return;
  if(e.code==="KeyP"&&!e.repeat){pause();return}
  if(e.code==="Escape"){endSkill(true);return}
@@ -2244,49 +2353,12 @@ onkeydown=e=>{
  if(codes.includes(e.code)||e.code.startsWith("Arrow"))e.preventDefault();
  keys.add(e.code);
  let k=codes.indexOf(e.code);
- if(k>=0&&!e.repeat)beginSkill(k);
+ if(k>=0&&!e.repeat)beginSkill(k,"key:"+e.code);
 };
 onkeyup=e=>{
- if(codes.indexOf(e.code)===pendingSkill)endSkill();
+ if(skillOwner==="key:"+e.code)endSkill();
  keys.delete(e.code);
 };
-
-const field=$("field");
-field.onpointerdown=e=>{
- if(state!=="play"||aim.pointer!==null)return;
- aim.pointer=e.pointerId;
- field.setPointerCapture(e.pointerId);
- setAim(e);
-};
-field.onpointermove=e=>{
- if(state==="play"&&(e.pointerType==="mouse"||e.pointerId===aim.pointer))setAim(e);
-};
-field.onpointerup=field.onpointercancel=field.onlostpointercapture=e=>{
- if(e.pointerId===aim.pointer)aim.pointer=null;
-};
-
-const pad=$("pad");
-function stick(e){
- let r=pad.getBoundingClientRect();
- let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
- let n=Math.max(32,Math.hypot(x,y));
- joy=[x/n,y/n];
- $("nub").style.transform="translate("+joy[0]*32+"px,"+joy[1]*32+"px)";
-}
-pad.onpointerdown=e=>{
- e.preventDefault();
- if(pid!==null||state!=="play")return;
- pid=e.pointerId;pad.setPointerCapture(pid);stick(e);
-};
-pad.onpointermove=e=>{
- if(e.pointerId===pid)stick(e);
-};
-pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
- if(pid===e.pointerId){
-  pid=null;joy=[0,0];$("nub").style.transform="";
- }
-};
-
 onblur=()=>{if(state==="play")pause()};
 document.onvisibilitychange=()=>{
  if(document.hidden&&state==="play")pause();
